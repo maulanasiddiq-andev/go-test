@@ -1,0 +1,18 @@
+<section class="card">
+  <h1>Welcome back</h1>
+  @if (sessionEnded) {
+    <p class="error" role="alert">Your session has ended. Please log in again.</p>
+  }
+  <p class="subtitle">Log in to continue.</p>
+
+  <form novalidate (submit)="onSubmit($event)">
+    <app-input-field label="Email" fieldId="email" type="email" autocomplete="email"
+      placeholder="you@example.com" [formField]="loginForm.email" />
+    <app-input-field label="Password" fieldId="password" type="password"
+      autocomplete="current-password" [formField]="loginForm.password" />
+    <button class="btn" type="submit">Log in</button>
+  </form>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  <p class="switch">New here? <a routerLink="/register">Create an account</a></p>
+</section>

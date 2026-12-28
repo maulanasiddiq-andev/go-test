@@ -1,0 +1,9 @@
+<header class="navbar">
+  <a class="brand" routerLink="/home">MyApp</a>
+  <nav aria-label="Main">
+    @for (item of menu; track item.path) {
+      <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ item.label }}</a>
+    }
+  </nav>
+  <a class="logout" routerLink="/login" (click)="auth.logout()">Log out</a>
+</header>

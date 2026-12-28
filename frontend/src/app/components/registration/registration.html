@@ -1,0 +1,19 @@
+<section class="card">
+  <h1>Create your account</h1>
+  <p class="subtitle">It takes less than a minute.</p>
+
+  <form novalidate (submit)="onSubmit($event)">
+    <app-input-field label="Username" fieldId="username" autocomplete="username"
+      [formField]="registerForm.username" />
+    <app-input-field label="Email" fieldId="email" type="email" autocomplete="email"
+      placeholder="you@example.com" [formField]="registerForm.email" />
+    <app-input-field label="Password" fieldId="password" type="password" autocomplete="new-password"
+      [formField]="registerForm.password" />
+    <app-input-field label="Confirm password" fieldId="confirm-password" type="password"
+      autocomplete="new-password" [formField]="registerForm.confirmPassword" />
+    <button class="btn" type="submit">Create account</button>
+  </form>
+
+  @if (done()) { <p class="success" role="status">Details are valid. Connect your API to create the account.</p> }
+  <p class="switch">Already have an account? <a routerLink="/login">Log in</a></p>
+</section>

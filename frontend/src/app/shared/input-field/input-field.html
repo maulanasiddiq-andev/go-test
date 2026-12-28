@@ -1,0 +1,25 @@
+<div class="field" [class.field-error]="showError()">
+  <label [for]="fieldId()">{{ label() }}</label>
+  <div class="control">
+    <input
+      [id]="fieldId()"
+      [type]="visible() ? 'text' : type()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [autocomplete]="autocomplete()"
+      [disabled]="disabled()"
+      [attr.aria-invalid]="showError()"
+      [attr.aria-describedby]="showError() ? fieldId() + '-error' : null"
+      (input)="value.set($any($event.target).value)"
+      (blur)="touch.emit()" />
+    @if (type() === 'password') {
+      <button type="button" class="toggle" [attr.aria-pressed]="visible()"
+              [attr.aria-label]="'Show ' + label()" (click)="visible.set(!visible())">
+        {{ visible() ? 'Hide' : 'Show' }}
+      </button>
+    }
+  </div>
+  @if (showError()) {
+    <p class="error" role="alert" [id]="fieldId() + '-error'">{{ errors()[0]?.message }}</p>
+  }
+</div>

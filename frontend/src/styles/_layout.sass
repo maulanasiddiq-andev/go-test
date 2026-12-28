@@ -1,0 +1,65 @@
+.navbar
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 1rem 2rem
+  padding: 1rem 1.5rem
+  background: var(--surface)
+  border-bottom: 1px solid var(--border)
+
+  nav
+    display: flex
+    gap: .5rem
+
+    a
+      padding: .45rem .9rem
+      border-radius: 8px
+      color: var(--muted)
+      text-decoration: none
+
+      &.active
+        background: var(--primary)
+        color: var(--on-primary)
+
+  .brand
+    font-size: 1.2rem
+    text-decoration: none
+
+  .logout
+    margin-left: auto
+
+.page
+  max-width: 960px
+  margin-inline: auto
+  padding: 2rem 1.5rem
+
+.tiles
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+  gap: 1rem
+
+.panel
+  padding: 1.25rem
+  background: var(--surface)
+  border: 1px solid var(--border)
+  border-radius: 12px
+
+a.panel
+  color: var(--text)
+  text-decoration: none
+
+  p
+    color: var(--muted)
+    font-weight: 400
+
+.table-wrap
+  overflow-x: auto
+
+table
+  width: 100%
+  border-collapse: collapse
+
+th, td
+  padding: .75rem
+  text-align: left
+  border-bottom: 1px solid var(--border)
