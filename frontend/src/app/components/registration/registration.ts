@@ -1,7 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { email, form, FormField, maxLength, minLength, pattern, required, submit, validate } from '@angular/forms/signals';
+import { HttpErrorResponse } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../../core/services/auth-service';
 import { InputField } from '../../shared/input-field/input-field';
-import { email, form, FormField, maxLength, minLength, pattern, required, validate } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField, InputField, RouterLink],
@@ -11,7 +14,9 @@ import { email, form, FormField, maxLength, minLength, pattern, required, valida
 })
 export class Registration {
   private readonly model = signal({ username: '', email: '', password: '', confirmPassword: '' });
-  protected readonly done = signal(false);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  protected readonly error = signal('');
 
   protected readonly registerForm = form(this.model, f => {
     required(f.username, { message: 'Enter a username.' });
@@ -32,6 +37,20 @@ export class Registration {
   });
 
   protected onSubmit(event: Event) {
-    
+    event.preventDefault();
+    submit(this.registerForm, async () => {
+      this.error.set('');
+      try {
+        const { username, email, password } = this.model();
+        await firstValueFrom(this.auth.register(username, email, password));
+        await this.router.navigate(['/login'], { queryParams: { registered: 'true' } });
+      } catch (err) {
+        this.error.set(
+          err instanceof HttpErrorResponse && err.status === 409
+            ? 'That email is already registered.'
+            : 'Registration failed. Please try again.',
+        );
+      }
+    });
   }
 }

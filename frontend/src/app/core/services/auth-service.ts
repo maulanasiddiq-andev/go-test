@@ -19,6 +19,14 @@ export class AuthService {
       );
   }
 
+  register(username: string, email: string, password: string): Observable<unknown> {
+    return this.#http.post(environment.apiUrl + 'auth/register', { username, email, password });
+  }
+
+  isAdmin(): boolean {
+    return this.getSession()?.user.role_id === 1;
+  }
+
   getSession(): Session | null {
     const raw = localStorage.getItem(this.#key);
     if (!raw) return null;

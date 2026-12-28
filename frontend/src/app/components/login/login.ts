@@ -17,6 +17,7 @@ export class Login {
   private readonly model = signal({ email: '', password: '' });
   protected readonly error = signal('');
   protected readonly sessionEnded = inject(ActivatedRoute).snapshot.queryParamMap.get('reason') === 'session';
+  protected readonly registered = inject(ActivatedRoute).snapshot.queryParamMap.get('registered') === 'true';
 
   protected readonly loginForm = form(this.model, f => {
     required(f.email, { message: 'Enter your email.' });

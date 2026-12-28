@@ -1,5 +1,8 @@
 <section class="card">
   <h1>Welcome back</h1>
+  @if (registered) {
+    <p class="success" role="status">Account created. Please log in.</p>
+  }
   @if (sessionEnded) {
     <p class="error" role="alert">Your session has ended. Please log in again.</p>
   }

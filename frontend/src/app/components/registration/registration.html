@@ -14,6 +14,6 @@
     <button class="btn" type="submit">Create account</button>
   </form>
 
-  @if (done()) { <p class="success" role="status">Details are valid. Connect your API to create the account.</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
   <p class="switch">Already have an account? <a routerLink="/login">Log in</a></p>
 </section>
