@@ -1,0 +1,3 @@
+INSERT INTO roles (id, name)
+VALUES (2, 'user')
+ON CONFLICT DO NOTHING;
