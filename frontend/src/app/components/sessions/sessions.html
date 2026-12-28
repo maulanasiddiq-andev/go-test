@@ -1,0 +1,24 @@
+<h1>Sessions</h1>
+<p class="subtitle">Active sessions of other users.</p>
+<button class="btn" type="button" (click)="load()">Refresh</button>
+
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+<div class="panel table-wrap">
+  <table>
+    <thead><tr><th>Username</th><th>Email</th><th>Device</th><th>Logged in</th><th>Action</th></tr></thead>
+    <tbody>
+      @for (session of sessions(); track session.id) {
+        <tr>
+          <td>{{ session.name }}</td>
+          <td>{{ session.email }}</td>
+          <td>{{ session.device_info }}</td>
+          <td>{{ session.created_at | date: 'medium' }}</td>
+          <td><button class="btn" type="button" (click)="terminate(session)">Terminate</button></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">No other active sessions.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

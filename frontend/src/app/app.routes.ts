@@ -17,6 +17,7 @@ export const routes: Routes = [
       { path: 'home', loadComponent: () => import('./components/home/home').then((m) => m.Home) },
       { path: 'users', canActivate: [adminGuard], loadComponent: () => import('./components/users/users').then((m) => m.Users) },
       { path: 'roles', canActivate: [adminGuard], loadComponent: () => import('./components/roles/roles').then((m) => m.Roles) },
+      { path: 'sessions', canActivate: [adminGuard], loadComponent: () => import('./components/sessions/sessions').then((m) => m.Sessions) },
     ],
   },
   { path: '**', redirectTo: '' },

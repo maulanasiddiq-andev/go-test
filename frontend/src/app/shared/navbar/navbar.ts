@@ -15,5 +15,6 @@ export class Navbar {
     { label: 'Home', path: '/home' },
     { label: 'Users', path: '/users', adminOnly: true },
     { label: 'Roles', path: '/roles', adminOnly: true },
+    { label: 'Sessions', path: '/sessions', adminOnly: true },
   ].filter((item) => !item.adminOnly || this.auth.isAdmin());
 }
