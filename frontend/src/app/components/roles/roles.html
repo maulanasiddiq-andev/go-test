@@ -2,10 +2,10 @@
 <p class="subtitle">Sample data.</p>
 <div class="panel table-wrap">
   <table>
-    <thead><tr><th>Role</th><th>Access</th></tr></thead>
+    <thead><tr><th>Role</th></tr></thead>
     <tbody>
-      @for (role of roles; track role.name) {
-        <tr><td>{{ role.name }}</td><td>{{ role.access }}</td></tr>
+      @for (role of roles(); track role.name) {
+        <tr><td>{{ role.name }}</td></tr>
       }
     </tbody>
   </table>

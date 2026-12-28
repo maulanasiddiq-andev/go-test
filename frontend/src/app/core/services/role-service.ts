@@ -10,11 +10,11 @@ export class RoleService {
   #http = inject(HttpClient);
   apiUrl: string = environment.apiUrl + "roles";
 
-  getUsers(): Observable<BaseResponse<Role[]>> {
+  getRoles(): Observable<BaseResponse<Role[]>> {
     return this.#http.get<BaseResponse<Role[]>>(this.apiUrl);
   }
 
-  getUserById(id: number): Observable<BaseResponse<Role>> {
+  getRoleById(id: number): Observable<BaseResponse<Role>> {
     return this.#http.get<BaseResponse<Role>>(this.apiUrl + "/" + id);
   }
 }

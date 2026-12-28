@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { RoleService } from '../../core/services/role-service';
+import { Role } from '../../core/models/role';
 
 @Component({
   imports: [],
@@ -6,9 +8,18 @@ import { Component } from '@angular/core';
   styleUrl: './roles.sass',
   templateUrl: './roles.html',
 })
-export class Roles {
-  protected readonly roles = [
-    { name: 'Admin', access: 'Manage users and roles' },
-    { name: 'Editor', access: 'Edit content' },
-  ];
+export class Roles implements OnInit {
+  readonly #roleService = inject(RoleService);
+
+  roles = signal<Role[]>([]);
+
+  ngOnInit(): void {
+    this.getRoles();
+  }
+
+  getRoles() {
+    this.#roleService.getRoles().subscribe((result) => {
+      this.roles.set(result.data);
+    })
+  }
 }
