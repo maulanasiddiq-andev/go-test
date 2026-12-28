@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Login } from './components/login/login';
 import { Registration } from './components/registration/registration';
 import { authGuard } from './core/guards/auth-guard';
+import { adminGuard } from './core/guards/admin-guard-guard';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -14,8 +15,8 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },
       { path: 'home', loadComponent: () => import('./components/home/home').then((m) => m.Home) },
-      { path: 'users', loadComponent: () => import('./components/users/users').then((m) => m.Users) },
-      { path: 'roles', loadComponent: () => import('./components/roles/roles').then((m) => m.Roles) },
+      { path: 'users', canActivate: [adminGuard], loadComponent: () => import('./components/users/users').then((m) => m.Users) },
+      { path: 'roles', canActivate: [adminGuard], loadComponent: () => import('./components/roles/roles').then((m) => m.Roles) },
     ],
   },
   { path: '**', redirectTo: '' },

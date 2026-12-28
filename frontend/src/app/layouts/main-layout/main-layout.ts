@@ -48,7 +48,7 @@ export class MainLayout {
 
     // Any route protected by the backend works here. A 401 is handled by the interceptor.
     return this.#http
-      .get(environment.apiUrl + 'users/' + session.user.id)
+      .get(environment.apiUrl + 'me')
       .pipe(catchError(() => EMPTY));
   }
 }

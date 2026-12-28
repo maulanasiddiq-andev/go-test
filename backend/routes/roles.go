@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 
+	"backend/middleware"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -21,6 +22,7 @@ type Role struct {
 
 func RegisterRoleRoutes(router *gin.Engine, db *pgxpool.Pool) {
 	roles := router.Group("/roles")
+	roles.Use(middleware.AuthMiddleware(db), middleware.AdminOnly(db))
 	{
 		roles.GET("", getRoles(db))          // GET    /roles
 		roles.GET("/:id", getRoleByID(db))   // GET    /roles/:id

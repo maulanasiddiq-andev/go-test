@@ -29,19 +29,24 @@ type User struct {
 	ID     int    `json:"id"`
 	Name   string `json:"name"`
 	Email  string `json:"email"`
-	// RoleID int    `json:"role_id"`
+	RoleID *int `json:"role_id,omitempty"`
 	Password  string `json:"password,omitempty"`
 }
 
 func RegisterUserRoutes(router *gin.Engine, db *pgxpool.Pool) {
+	auth := middleware.AuthMiddleware(db)
+	admin := middleware.AdminOnly(db)
+
 	users := router.Group("/users")
-	users.Use(middleware.AuthMiddleware(db))
+	users.Use(auth) // all /users routes require auth
 	{
-		users.GET("", getUsers(db))          // GET /users
-		users.GET("/:id", getUserByID(db))   // GET /users/:id
-		users.POST("", createUser(db))       // POST /users
-		users.PUT("/:id", updateUser(db))    // <-- pass db
-		users.DELETE("/:id", deleteUser(db)) // <-- pass db
+		users.GET("", admin, getUsers(db))
+		users.GET("/:id", getUserByID(db))
+
+		// Admin-only routes
+		users.POST("", admin, createUser(db))
+		users.PUT("/:id", admin, updateUser(db))
+		users.DELETE("/:id", admin, deleteUser(db))
 	}
 }
 

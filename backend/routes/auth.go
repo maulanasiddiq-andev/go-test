@@ -43,6 +43,10 @@ func RegisterAuthRoutes(router *gin.Engine, db *pgxpool.Pool) {
 		auth.POST("/login", login(db))
 		auth.POST("/logout", logout(db))
 	}
+
+	router.GET("/me", middleware.AuthMiddleware(db), func(c *gin.Context) {
+		c.Status(http.StatusNoContent)
+	})
 }
 
 func register(db *pgxpool.Pool) gin.HandlerFunc {
@@ -61,8 +65,8 @@ func register(db *pgxpool.Pool) gin.HandlerFunc {
 
 		var newID int
 		query := `
-			INSERT INTO users (name, email, password)
-			VALUES ($1, $2, $3)
+			INSERT INTO users (name, email, password, role_id)
+			VALUES ($1, $2, $3, $4)
 			RETURNING id
 		`
 		err = db.QueryRow(
@@ -71,6 +75,7 @@ func register(db *pgxpool.Pool) gin.HandlerFunc {
 			input.Username,
 			input.Email,
 			string(hashedPassword),
+			2, // Default role_id for new users is 2 (user)
 		).Scan(&newID)
 
 		if err != nil {
@@ -106,8 +111,8 @@ func login(db *pgxpool.Pool) gin.HandlerFunc {
 
 		var u User
 		var storedHash string
-		query := `SELECT id, name, email, password FROM users WHERE email = $1`
-		err := db.QueryRow(ctx, query, input.Email).Scan(&u.ID, &u.Name, &u.Email, &storedHash)
+		query := `SELECT id, name, email, password, role_id FROM users WHERE email = $1`
+		err := db.QueryRow(ctx, query, input.Email).Scan(&u.ID, &u.Name, &u.Email, &storedHash, &u.RoleID)
 		if err != nil {
 			if errors.Is(err, pgx.ErrNoRows) {
 				c.IndentedJSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})

@@ -13,7 +13,7 @@ export class Navbar {
   
   protected readonly menu = [
     { label: 'Home', path: '/home' },
-    { label: 'Users', path: '/users' },
-    { label: 'Roles', path: '/roles' },
-  ];
+    { label: 'Users', path: '/users', adminOnly: true },
+    { label: 'Roles', path: '/roles', adminOnly: true },
+  ].filter((item) => !item.adminOnly || this.auth.isAdmin());
 }
