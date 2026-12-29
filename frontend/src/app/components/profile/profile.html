@@ -4,7 +4,7 @@
 
   @if (loaded()) {
     <form novalidate (submit)="onSubmit($event)">
-      <app-input-field label="Name" fieldId="name" [formField]="profileForm.name" />
+      <app-input-field label="Username" fieldId="name" [formField]="profileForm.name" />
       <app-input-field label="WhatsApp number" fieldId="wa-number" placeholder="+628123456789"
         [formField]="profileForm.wa_number" />
       <app-input-field label="Birth date" fieldId="birth-date" type="date"

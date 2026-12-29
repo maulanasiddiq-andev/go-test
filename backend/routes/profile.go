@@ -3,10 +3,12 @@ package routes
 import (
 	"net/http"
 	"regexp"
+	"errors"
 
 	"backend/middleware"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/jackc/pgx/v5/pgconn"
 )
 
 type Profile struct {
@@ -47,7 +49,7 @@ func getProfile(db *pgxpool.Pool) gin.HandlerFunc {
 func updateProfile(db *pgxpool.Pool) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var p Profile
-		if err := c.ShouldBindJSON(&p); err != nil || !waPattern.MatchString(p.WaNumber) {
+		if err := c.ShouldBindJSON(&p); err != nil || !waPattern.MatchString(p.WaNumber) || !usernamePattern.MatchString(p.Name) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid profile data"})
 			return
 		}
@@ -60,6 +62,11 @@ func updateProfile(db *pgxpool.Pool) gin.HandlerFunc {
 			p.Name, p.Address, p.WaNumber, p.BirthDate, c.GetInt("user_id"),
 		).Scan(&p.Name, &p.Email, &p.Address, &p.WaNumber, &p.BirthDate)
 		if err != nil {
+			var pgErr *pgconn.PgError
+			if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+				c.JSON(http.StatusConflict, gin.H{"error": "Username is already taken"})
+				return
+			}
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update profile"})
 			return
 		}

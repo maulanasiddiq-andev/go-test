@@ -5,6 +5,7 @@ import { AuthService } from '../../core/services/auth-service';
 import { Profile, ProfileService } from '../../core/services/profile-service';
 import { InputField } from '../../shared/input-field/input-field';
 import { TextareaField } from '../../shared/textarea-field/textarea-field';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [FormField, InputField, TextareaField],
@@ -21,8 +22,8 @@ export class ProfilePage implements OnInit {
   protected readonly error = signal('');
 
   protected readonly profileForm = form(this.model, f => {
-    required(f.name, { message: 'Enter your name.' });
-    maxLength(f.name, 100, { message: 'Use 100 characters or fewer.' });
+    required(f.name, { message: 'Enter a username.' });
+    pattern(f.name, /^[a-zA-Z0-9_]{3,20}$/, { message: 'Use 3 to 20 letters, numbers or underscores.' });
     maxLength(f.address, 500, { message: 'Use 500 characters or fewer.' });
     pattern(f.wa_number, /^(\+?\d{8,15})?$/, { message: 'Use 8 to 15 digits, like +628123456789.' });
   });
@@ -47,8 +48,12 @@ export class ProfilePage implements OnInit {
         this.model.set(res.data);
         this.#auth.updateName(res.data.name);
         this.message.set('Profile saved.');
-      } catch {
-        this.error.set('Could not save your profile.');
+      } catch (err) {
+        this.error.set(
+          err instanceof HttpErrorResponse && err.status === 409
+            ? 'That username is already taken.'
+            : 'Could not save your profile.',
+        );
       }
     });
   }

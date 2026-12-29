@@ -14,7 +14,7 @@ export class UserService {
     return this.#http.get<BaseResponse<User[]>>(this.apiUrl);
   }
 
-  getUserById(id: number): Observable<BaseResponse<User>> {
-    return this.#http.get<BaseResponse<User>>(this.apiUrl + "/" + id);
+  forceLogout(id: number) {
+    return this.#http.delete(`${this.apiUrl}/${id}/sessions`);
   }
 }

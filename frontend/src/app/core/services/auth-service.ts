@@ -10,9 +10,9 @@ export class AuthService {
   readonly #http = inject(HttpClient);
   readonly #key = 'session';
 
-  login(email: string, password: string): Observable<Session> {
+  login(identifier: string, password: string): Observable<Session> {
     return this.#http
-      .post<BaseResponse<Session>>(environment.apiUrl + 'auth/login', { email, password })
+      .post<BaseResponse<Session>>(environment.apiUrl + 'auth/login', { identifier, password })
       .pipe(
         map((res) => res.data),
         tap((session) => localStorage.setItem(this.#key, JSON.stringify(session))),

@@ -29,6 +29,7 @@ export class Registration {
 
     required(f.password, { message: 'Enter a password.' });
     minLength(f.password, 8, { message: 'Use at least 8 characters.' });
+    maxLength(f.password, 72, { message: 'Use 72 characters or fewer.' });
     pattern(f.password, /^(?=.*[A-Za-z])(?=.*\d).*$/, { message: 'Include at least one letter and one number.' });
 
     required(f.confirmPassword, { message: 'Confirm your password.' });
@@ -47,7 +48,7 @@ export class Registration {
       } catch (err) {
         this.error.set(
           err instanceof HttpErrorResponse && err.status === 409
-            ? 'That email is already registered.'
+            ? 'That email or username is already taken.'
             : 'Registration failed. Please try again.',
         );
       }

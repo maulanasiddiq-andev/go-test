@@ -9,8 +9,8 @@
   <p class="subtitle">Log in to continue.</p>
 
   <form novalidate (submit)="onSubmit($event)">
-    <app-input-field label="Email" fieldId="email" type="email" autocomplete="email"
-      placeholder="you@example.com" [formField]="loginForm.email" />
+    <app-input-field label="Email or username" fieldId="identifier" autocomplete="username"
+      [formField]="loginForm.identifier" />
     <app-input-field label="Password" fieldId="password" type="password"
       autocomplete="current-password" [formField]="loginForm.password" />
     <button class="btn" type="submit">Log in</button>

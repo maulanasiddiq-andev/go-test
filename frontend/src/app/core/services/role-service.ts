@@ -13,8 +13,4 @@ export class RoleService {
   getRoles(): Observable<BaseResponse<Role[]>> {
     return this.#http.get<BaseResponse<Role[]>>(this.apiUrl);
   }
-
-  getRoleById(id: number): Observable<BaseResponse<Role>> {
-    return this.#http.get<BaseResponse<Role>>(this.apiUrl + "/" + id);
-  }
 }

@@ -1,11 +1,24 @@
 <h1>Users</h1>
-<p class="subtitle">Sample data.</p>
+<p class="subtitle">Everyone with an account.</p>
+
+@if (message()) { <p class="success" role="status">{{ message() }}</p> }
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
 <div class="panel table-wrap">
   <table>
-    <thead><tr><th>Username</th><th>Email</th></tr></thead>
+    <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
     <tbody>
-      @for (user of users(); track user.email) {
-        <tr><td>{{ user.name }}</td><td>{{ user.email }}</td></tr>
+      @for (user of users(); track user.id) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role_id === 1 ? 'Admin' : 'User' }}</td>
+          <td>
+            @if (user.id !== myId) {
+              <button class="btn" type="button" (click)="forceLogout(user)">Force logout</button>
+            }
+          </td>
+        </tr>
       }
     </tbody>
   </table>

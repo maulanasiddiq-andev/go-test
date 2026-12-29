@@ -1,0 +1,4 @@
+ALTER TABLE users ALTER COLUMN role_id DROP NOT NULL;
+ALTER TABLE users ALTER COLUMN role_id DROP DEFAULT;
+DROP INDEX IF EXISTS idx_users_email_lower;
+DROP INDEX IF EXISTS idx_users_name_lower;

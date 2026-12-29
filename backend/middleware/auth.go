@@ -4,6 +4,8 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"crypto/sha256"
+	"encoding/hex"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
@@ -34,7 +36,7 @@ func AuthMiddleware(db *pgxpool.Pool) gin.HandlerFunc {
 		err := db.QueryRow(c.Request.Context(), `
 			SELECT user_id FROM sessions
 			WHERE token = $1 AND expires_at > NOW()
-		`, token).Scan(&userID)
+		`, HashToken(token)).Scan(&userID)
 
 		if errors.Is(err, pgx.ErrNoRows) {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Session expired or terminated"})
@@ -48,4 +50,10 @@ func AuthMiddleware(db *pgxpool.Pool) gin.HandlerFunc {
 		c.Set("user_id", userID)
 		c.Next()
 	}
+}
+
+// HashToken is what gets stored, so a leaked database holds no usable tokens
+func HashToken(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	return hex.EncodeToString(sum[:])
 }
