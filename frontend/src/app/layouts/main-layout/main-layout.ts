@@ -20,7 +20,7 @@ export class MainLayout {
   readonly #destroyRef = inject(DestroyRef);
 
   constructor() {
-    // Runs in the browser only, never during prerendering
+    // Runs in the browser only
     afterNextRender(() => this.#watchSession());
   }
 
