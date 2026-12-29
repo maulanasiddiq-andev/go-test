@@ -13,6 +13,7 @@ export class Navbar {
   
   protected readonly menu = [
     { label: 'Home', path: '/home' },
+    { label: 'Profile', path: '/profile' },
     { label: 'Users', path: '/users', adminOnly: true },
     { label: 'Roles', path: '/roles', adminOnly: true },
     { label: 'Sessions', path: '/sessions', adminOnly: true },

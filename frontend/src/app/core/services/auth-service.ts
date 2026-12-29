@@ -54,6 +54,13 @@ export class AuthService {
     localStorage.removeItem(this.#key);
   }
 
+  updateName(name: string): void {
+    const session = this.getSession();
+    if (!session) return;
+    session.user.name = name;
+    localStorage.setItem(this.#key, JSON.stringify(session));
+  }
+
   // Also deletes the session on the server, so it stops counting toward the limit of 2
   logout(): void {
     const session = this.getSession();

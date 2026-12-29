@@ -17,7 +17,7 @@ export class InputField implements FormValueControl<string> {
 
   readonly label = input.required<string>();
   readonly fieldId = input.required<string>();
-  readonly type = input<'text' | 'email' | 'password'>('text');
+  readonly type = input<'text' | 'email' | 'password' | 'date'>('text');
   readonly placeholder = input('');
   readonly autocomplete = input<AutoFill>('off');
 

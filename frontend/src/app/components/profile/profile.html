@@ -1,0 +1,19 @@
+<section class="card">
+  <h1>My profile</h1>
+  <p class="subtitle">{{ model().email }}</p>
+
+  @if (loaded()) {
+    <form novalidate (submit)="onSubmit($event)">
+      <app-input-field label="Name" fieldId="name" [formField]="profileForm.name" />
+      <app-input-field label="WhatsApp number" fieldId="wa-number" placeholder="+628123456789"
+        [formField]="profileForm.wa_number" />
+      <app-input-field label="Birth date" fieldId="birth-date" type="date"
+        [formField]="profileForm.birth_date" />
+      <app-textarea-field label="Address" fieldId="address" [formField]="profileForm.address" />
+      <button class="btn" type="submit">Save</button>
+    </form>
+  }
+
+  @if (message()) { <p class="success" role="status">{{ message() }}</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+</section>

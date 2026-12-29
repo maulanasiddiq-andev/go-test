@@ -128,6 +128,7 @@ func main() {
 	routes.RegisterUserRoutes(router, db)
 	routes.RegisterRoleRoutes(router, db)
 	routes.RegisterSessionRoutes(router, db)
+	routes.RegisterProfileRoutes(router, db)
 
 	router.Run(":8080")
 }

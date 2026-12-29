@@ -1,0 +1,4 @@
+ALTER TABLE users
+  DROP COLUMN IF EXISTS address,
+  DROP COLUMN IF EXISTS wa_number,
+  DROP COLUMN IF EXISTS birth_date;
