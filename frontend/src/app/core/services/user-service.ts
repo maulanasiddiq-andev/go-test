@@ -4,6 +4,7 @@ import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs';
 import { BaseResponse } from '../models/wrapper/base-response';
 import { User } from '../models/user';
+import { Profile } from './profile-service';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -16,5 +17,9 @@ export class UserService {
 
   forceLogout(id: number) {
     return this.#http.delete(`${this.apiUrl}/${id}/sessions`);
+  }
+
+  getProfile(id: number) {
+    return this.#http.get<BaseResponse<Profile>>(`${this.apiUrl}/${id}/profile`);
   }
 }

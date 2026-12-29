@@ -1,0 +1,14 @@
+<h1>User profile</h1>
+<p><a routerLink="/users">Back to users</a></p>
+
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+@if (profile(); as p) {
+  <div class="panel">
+    <h2>{{ p.name }}</h2>
+    <p>Email: {{ p.email }}</p>
+    <p>WhatsApp: {{ p.wa_number || '-' }}</p>
+    <p>Birth date: {{ p.birth_date || '-' }}</p>
+    <p>Address: {{ p.address || '-' }}</p>
+  </div>
+}

@@ -2,9 +2,10 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { UserService } from '../../core/services/user-service';
 import { AuthService } from '../../core/services/auth-service';
 import { User } from '../../core/models/user';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-users',
   styleUrl: './users.sass',
   templateUrl: './users.html',

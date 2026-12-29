@@ -26,6 +26,7 @@ Admin pertama (dibuat oleh migrasi): `alice@example.com` atau `alice`, kata sand
 | GET | /me | Login |
 | GET, PUT | /profile | Login |
 | GET | /users | Admin |
+| GET | /users/:id/profile | Admin |
 | DELETE | /users/:id/sessions | Admin |
 | GET | /roles | Admin |
 | GET | /sessions | Admin |

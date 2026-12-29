@@ -17,6 +17,7 @@ export const routes: Routes = [
       { path: 'home', loadComponent: () => import('./components/home/home').then((m) => m.Home) },
       { path: 'profile', loadComponent: () => import('./components/profile/profile').then((m) => m.ProfilePage) },
       { path: 'users', canActivate: [adminGuard], loadComponent: () => import('./components/users/users').then((m) => m.Users) },
+      { path: 'users/:id', canActivate: [adminGuard], loadComponent: () => import('./components/user-profile/user-profile').then((m) => m.UserProfile) },
       { path: 'roles', canActivate: [adminGuard], loadComponent: () => import('./components/roles/roles').then((m) => m.Roles) },
       { path: 'sessions', canActivate: [adminGuard], loadComponent: () => import('./components/sessions/sessions').then((m) => m.Sessions) },
     ],

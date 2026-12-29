@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"backend/middleware"
+	"errors"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
@@ -23,6 +24,7 @@ func RegisterUserRoutes(router *gin.Engine, db *pgxpool.Pool) {
 	users.Use(middleware.AuthMiddleware(db), middleware.AdminOnly(db))
 	users.GET("", getUsers(db))
 	users.DELETE("/:id/sessions", forceLogout(db))
+	users.GET("/:id/profile", getUserProfile(db))
 }
 
 func getUsers(db *pgxpool.Pool) gin.HandlerFunc {
@@ -56,5 +58,29 @@ func forceLogout(db *pgxpool.Pool) gin.HandlerFunc {
 			return
 		}
 		c.Status(http.StatusNoContent)
+	}
+}
+
+func getUserProfile(db *pgxpool.Pool) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		id, err := strconv.Atoi(c.Param("id"))
+		if err != nil {
+			fail(c, http.StatusBadRequest, "Invalid user ID")
+			return
+		}
+
+		var p Profile
+		err = db.QueryRow(c.Request.Context(),
+			`SELECT `+profileColumns+` FROM users WHERE id = $1`, id,
+		).Scan(&p.Name, &p.Email, &p.Address, &p.WaNumber, &p.BirthDate)
+		if errors.Is(err, pgx.ErrNoRows) {
+			fail(c, http.StatusNotFound, "User not found")
+			return
+		}
+		if err != nil {
+			fail(c, http.StatusInternalServerError, "Failed to load profile")
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"data": p})
 	}
 }
